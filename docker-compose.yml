@@ -1,0 +1,21 @@
+name: strike
+services:
+  strike:
+    build: .
+    image: strike:latest
+    container_name: strike
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATA_DIR: /data
+      PORT: "3000"
+    ports:
+      # Bound to localhost: put a reverse proxy or Cloudflare Tunnel in front.
+      # To expose directly on the network instead, change to "${STRIKE_PORT:-3000}:3000".
+      - "127.0.0.1:${STRIKE_PORT:-3000}:3000"
+    volumes:
+      - strike-data:/data
+
+volumes:
+  strike-data:
+    name: strike-data
