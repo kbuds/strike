@@ -1,0 +1,12 @@
+# Strike landing page: a static site served by nginx on 127.0.0.1:8080.
+# Point your Cloudflare Tunnel (e.g. strike.10labs.casa) at http://localhost:8080.
+name: strike-site
+services:
+  web:
+    image: nginx:alpine
+    container_name: strike-site
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${SITE_PORT:-8080}:80"
+    volumes:
+      - ./www:/usr/share/nginx/html:ro

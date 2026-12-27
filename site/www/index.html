@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strike — open-source gear tracker for touring bands</title>
+<meta name="description" content="Free, open-source, self-hosted gear tracker for touring bands and crews. QR asset tags, pack lists, scan-verified load-outs, and gear lending between bands.">
+<meta property="og:title" content="Strike — Every case. Every night.">
+<meta property="og:description" content="Free, open-source gear tracker for touring bands. Tag it, scan it, lend it, and know where it is.">
+<meta property="og:image" content="images/hero-run.png">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="images/icon-192.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0A0A;color:#FFFFFF;font-family:Inter,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#FFD400}a:hover{color:#FFE45C}
+</style>
+<style>html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}</style>
+</head>
+<body>
+<div style="background: #0A0A0A; color: #FFFFFF; font-family: Inter, 'Helvetica Neue', Arial, sans-serif; min-height: 100%;">
+
+<!-- NAV -->
+<header style="border-bottom: 1px solid #262626;">
+<nav aria-label="Main" style="max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px;">
+<a href="#top" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #FFFFFF; margin-right: auto;">
+<span style="width: 36px; height: 36px; border-radius: 8px; background: #FFD400; display: grid; place-items: center;">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2.6" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M9 7V4h6v3M3 13h18"></path></svg>
+</span>
+<span style="font-weight: 900; font-size: 18px; letter-spacing: 0.08em;">STRIKE</span>
+</a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; font-size: 15px; font-weight: 600;">
+<a href="#how" style="color: #C9C9C9; text-decoration: none; padding: 10px 0;">How it works</a>
+<a href="#features" style="color: #C9C9C9; text-decoration: none; padding: 10px 0;">Features</a>
+<a href="#share" style="color: #C9C9C9; text-decoration: none; padding: 10px 0;">Lend &amp; borrow</a>
+<a href="#labels" style="color: #C9C9C9; text-decoration: none; padding: 10px 0;">Labels</a>
+<a href="#self-host" style="color: #C9C9C9; text-decoration: none; padding: 10px 0;">Self-host</a>
+</div>
+<a href="https://github.com/kbuds/strike" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 1.5px solid #FFD400; border-radius: 10px; color: #FFD400; text-decoration: none; font-weight: 800; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase;">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"></path></svg>
+GitHub
+</a>
+</nav>
+</header>
+
+<!-- HERO -->
+<section id="top" style="max-width: 1200px; margin: 0 auto; padding: 72px 24px 80px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px;">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 28px;">
+<div style="display: flex; flex-wrap: wrap; gap: 8px;">
+<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; padding: 7px 12px; border-radius: 6px; background: #FFD400; color: #0A0A0A;">Open source</span>
+<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; padding: 7px 12px; border-radius: 6px; border: 1px solid #3A3A3A; color: #E6E6E6;">Self-hosted</span>
+<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; padding: 7px 12px; border-radius: 6px; border: 1px solid #3A3A3A; color: #E6E6E6;">Works offline</span>
+<a href="#share" style="font-size: 12px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; padding: 7px 12px; border-radius: 6px; border: 1px solid #FFD400; color: #FFD400; text-decoration: none;">New in 1.1: lend &amp; borrow gear →</a>
+</div>
+<h1 style="margin: 0; font-weight: 900; text-transform: uppercase; font-size: clamp(52px, 8vw, 104px); line-height: 0.92; letter-spacing: -0.03em;">Every case.<br><span style="color: #FFD400;">Every night.</span></h1>
+<p style="margin: 0; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.55; color: #C9C9C9; max-width: 560px;">Strike is a free, open-source gear tracker for touring bands and crews. Put a QR tag on every case, scan it onto the truck, and the night isn't over until every piece of gear is accounted for.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px;">
+<a href="https://github.com/kbuds/strike" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 0 26px; border-radius: 12px; background: #FFD400; color: #0A0A0A; text-decoration: none; font-weight: 900; font-size: 16px; letter-spacing: 0.05em; text-transform: uppercase;">Get Strike on GitHub</a>
+<a href="#self-host" style="display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 26px; border-radius: 12px; border: 1.5px solid #3A3A3A; color: #FFFFFF; text-decoration: none; font-weight: 800; font-size: 16px; letter-spacing: 0.05em; text-transform: uppercase;">Install guide</a>
+</div>
+<p style="margin: 0; font-size: 14px; color: #9B9B9B;">Docker · x86 or ARM · runs on a small VPS or a Raspberry Pi</p>
+</div>
+<div style="flex: 1 1 360px; min-width: 0; display: flex; justify-content: center; position: relative; padding-bottom: 40px;">
+<img src="images/hero-run.png" alt="Strike on a phone: a load-out run with 10 of 16 items loaded, a Scan QR button, and the six items still to load" style="width: 340px; max-width: 100%; border-radius: 34px; border: 10px solid #1C1C1C; box-shadow: 0 0 0 1px #333333, 0 40px 80px rgba(0,0,0,0.6); display: block;">
+<img src="images/label-bass-head.png" alt="A 2 by 1 inch Strike asset label for a bass head, with QR code and tag ID" style="position: absolute; bottom: 0; left: max(0px, calc(50% - 250px)); width: 240px; border-radius: 6px; box-shadow: 0 20px 40px rgba(0,0,0,0.55); transform: rotate(-4deg); display: block;">
+</div>
+</section>
+
+<!-- BAND -->
+<section aria-label="What Strike does" style="background: #FFD400; color: #0A0A0A;">
+<div style="max-width: 1200px; margin: 0 auto; padding: 26px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; font-size: clamp(18px, 2vw, 24px);">
+<span>Tag every case</span>
+<span aria-hidden="true">/</span>
+<span>Scan every load</span>
+<span aria-hidden="true">/</span>
+<span>Leave nothing behind</span>
+</div>
+</section>
+
+<!-- WHY -->
+<section style="max-width: 1200px; margin: 0 auto; padding: 104px 24px 40px; display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-start;">
+<h2 style="flex: 1 1 420px; margin: 0; font-weight: 900; text-transform: uppercase; font-size: clamp(36px, 4.4vw, 56px); line-height: 0.98; letter-spacing: -0.02em;">Never leave the snare at last night's venue.</h2>
+<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 18px; font-size: 18px; line-height: 1.6; color: #C9C9C9;">
+<p style="margin: 0;">At 1&#160;a.m. on a loading dock, nobody is reading a spreadsheet. Strike turns your pack list into a scan: point a phone at each case, watch the count climb, and see exactly what's still missing before the van doors close.</p>
+<p style="margin: 0;">It runs on your own server, so your gear list, serial numbers and crew stay yours, with no subscription and no per-seat pricing.</p>
+</div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" style="max-width: 1200px; margin: 0 auto; padding: 72px 24px;">
+<p style="margin: 0 0 14px; font-size: 13px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #FFD400;">How it works</p>
+<h2 style="margin: 0 0 48px; font-weight: 900; text-transform: uppercase; font-size: clamp(32px, 3.6vw, 46px); line-height: 1; letter-spacing: -0.02em;">Four easy steps of prep and pack.</h2>
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+<li style="background: #141414; border: 1px solid #262626; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 12px;">
+<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 700; font-size: 15px; color: #FFD400;">01</span>
+<h3 style="margin: 0; font-size: 24px; font-weight: 900; text-transform: uppercase;">Tag it</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #B5B5B5;">Add your gear, one item at a time or a whole rig pasted from a spreadsheet. Every item gets a tag ID and a printable QR label.</p>
+</li>
+<li style="background: #141414; border: 1px solid #262626; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 12px;">
+<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 700; font-size: 15px; color: #FFD400;">02</span>
+<h3 style="margin: 0; font-size: 24px; font-weight: 900; text-transform: uppercase;">List it</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #B5B5B5;">Build reusable pack lists such as full backline, fly dates or festival kit, and reuse them every night of the tour.</p>
+</li>
+<li style="background: #141414; border: 1px solid #262626; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 12px;">
+<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 700; font-size: 15px; color: #FFD400;">03</span>
+<h3 style="margin: 0; font-size: 24px; font-weight: 900; text-transform: uppercase;">Scan it</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #B5B5B5;">Start a run for pack, load-out or load-in. The camera stays open and beeps each case off the list as it passes.</p>
+</li>
+<li style="background: #141414; border: 1px solid #262626; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 12px;">
+<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 700; font-size: 15px; color: #FFD400;">04</span>
+<h3 style="margin: 0; font-size: 24px; font-weight: 900; text-transform: uppercase;">Lock it</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #B5B5B5;">The run can't be completed until every item is scanned or checked off with a note. No shortcuts at 1&#160;a.m.</p>
+</li>
+</ol>
+</section>
+
+<!-- SCREENS -->
+<section aria-label="Screens" style="background: #111111; border-top: 1px solid #222222; border-bottom: 1px solid #222222;">
+<div style="max-width: 1200px; margin: 0 auto; padding: 80px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px 32px;">
+<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 20px;">
+<img src="images/screen-runs.png" alt="The Runs screen listing open load-out runs with progress bars" style="width: 100%; max-width: 300px; border-radius: 28px; border: 8px solid #1C1C1C; box-shadow: 0 0 0 1px #333333; display: block;">
+<figcaption style="text-align: center;"><span style="display: block; font-weight: 900; text-transform: uppercase; font-size: 18px;">Every run at a glance</span><span style="display: block; margin-top: 6px; color: #9B9B9B; font-size: 15px;">Open runs, progress and stage, tonight and every night.</span></figcaption>
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 20px;">
+<img src="images/screen-gear.png" alt="A gear item page showing manufacturer, model, serial number and its asset tag" style="width: 100%; max-width: 300px; border-radius: 28px; border: 8px solid #1C1C1C; box-shadow: 0 0 0 1px #333333; display: block;">
+<figcaption style="text-align: center;"><span style="display: block; font-weight: 900; text-transform: uppercase; font-size: 18px;">Every item on file</span><span style="display: block; margin-top: 6px; color: #9B9B9B; font-size: 15px;">Make, model and serial number, ready for insurance or a police report.</span></figcaption>
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 20px;">
+<img src="images/screen-labels.png" alt="The Labels screen with label size, units, color options and a live preview" style="width: 100%; max-width: 300px; border-radius: 28px; border: 8px solid #1C1C1C; box-shadow: 0 0 0 1px #333333; display: block;">
+<figcaption style="text-align: center;"><span style="display: block; font-weight: 900; text-transform: uppercase; font-size: 18px;">Labels, your size</span><span style="display: block; margin-top: 6px; color: #9B9B9B; font-size: 15px;">Live preview of exactly what prints.</span></figcaption>
+</figure>
+</div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" style="max-width: 1200px; margin: 0 auto; padding: 104px 24px 72px;">
+<p style="margin: 0 0 14px; font-size: 13px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #FFD400;">Features</p>
+<h2 style="margin: 0 0 48px; font-weight: 900; text-transform: uppercase; font-size: clamp(32px, 3.6vw, 46px); line-height: 1; letter-spacing: -0.02em;">Built for your tour manager&rsquo;s peace of mind.</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1px; background: #262626; border: 1px solid #262626; border-radius: 16px; overflow: hidden;">
+<div style="background: #0A0A0A; padding: 30px; display: flex; flex-direction: column; gap: 12px;">
+<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFD400" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"></path></svg>
+<h3 style="margin: 0; font-size: 19px; font-weight: 800;">Continuous QR scanning</h3>
+<p style="margin: 0; color: #B5B5B5; font-size: 15px; line-height: 1.55;">The camera stays open. Walk the cases past and hear a beep for each one, with a different sound for anything that isn't on the list.</p>
+</div>
+<div style="background: #0A0A0A; padding: 30px; display: flex; flex-direction: column; gap: 12px;">
+<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFD400" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg>
+<h3 style="margin: 0; font-size: 19px; font-weight: 800;">Can't close until it's all there</h3>
+<p style="margin: 0; color: #B5B5B5; font-size: 15px; line-height: 1.55;">The server refuses to complete a run while anything is unchecked. The button tells you how many items are left.</p>
+</div>
+<div style="background: #0A0A0A; padding: 30px; display: flex; flex-direction: column; gap: 12px;">
+<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFD400" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg>
+<h3 style="margin: 0; font-size: 19px; font-weight: 800;">Manual checks leave a trail</h3>
+<p style="margin: 0; color: #B5B5B5; font-size: 15px; line-height: 1.55;">Tag torn off? Check the item by hand, but a note is required and it's flagged MANUAL in the run history.</p>
+</div>
+<div style="background: #0A0A0A; padding: 30px; display: flex; flex-direction: column; gap: 12px;">
+<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFD400" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l20 20"></path><path d="M8.5 16.5a5 5 0 0 1 7 0"></path><path d="M5 12.9a10 10 0 0 1 5.2-2.8"></path><path d="M19 12.9a10 10 0 0 0-2.3-1.7"></path><path d="M12 20h.01"></path></svg>
+<h3 style="margin: 0; font-size: 19px; font-weight: 800;">Works with no signal</h3>
+<p style="margin: 0; color: #B5B5B5; font-size: 15px; line-height: 1.55;">Basement venues, dead zones, airplane mode. Scans are saved on the phone and sync on their own once you're back online.</p>
+</div>
+<div style="background: #0A0A0A; padding: 30px; display: flex; flex-direction: column; gap: 12px;">
+<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFD400" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="8" r="4"></circle><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 4a4 4 0 0 1 0 8M22 21c0-3-1.5-5-4-5.7"></path></svg>
+<h3 style="margin: 0; font-size: 19px; font-weight: 800;">Crew accounts</h3>
+<p style="margin: 0; color: #B5B5B5; font-size: 15px; line-height: 1.55;">Admins manage gear, lists and the team. Users scan and check. Everyone sees the same run, live.</p>
+</div>
+<div style="background: #0A0A0A; padding: 30px; display: flex; flex-direction: column; gap: 12px;">
+<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFD400" stroke-width="2.2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path></svg>
+<h3 style="margin: 0; font-size: 19px; font-weight: 800;">Bulk add your whole rig</h3>
+<p style="margin: 0; color: #B5B5B5; font-size: 15px; line-height: 1.55;">Paste a list or a spreadsheet, straight onto a pack list. Typing "Mic stand x6" makes six numbered tags.</p>
+</div>
+<div style="background: #0A0A0A; padding: 30px; display: flex; flex-direction: column; gap: 12px;">
+<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFD400" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M9 7V4h6v3M3 13h18"></path></svg>
+<h3 style="margin: 0; font-size: 19px; font-weight: 800;">Make, model and serial</h3>
+<p style="margin: 0; color: #B5B5B5; font-size: 15px; line-height: 1.55;">An inventory you can hand to an insurer, a rental house or a customs agent, and search on the spot.</p>
+</div>
+<div style="background: #0A0A0A; padding: 30px; display: flex; flex-direction: column; gap: 12px;">
+<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFD400" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"></rect><path d="M11 18h2"></path></svg>
+<h3 style="margin: 0; font-size: 19px; font-weight: 800;">Installs like an app</h3>
+<p style="margin: 0; color: #B5B5B5; font-size: 15px; line-height: 1.55;">Add it to the home screen on iPhone or Android. There's no app store, no update to wait on, and the same link for the whole crew.</p>
+</div>
+<div style="background: #0A0A0A; padding: 30px; display: flex; flex-direction: column; gap: 12px;">
+<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFD400" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
+<h3 style="margin: 0; font-size: 19px; font-weight: 800;">Every scan has a place</h3>
+<p style="margin: 0; color: #B5B5B5; font-size: 15px; line-height: 1.55;">Scans can carry the phone&rsquo;s location on Android and iPhone, so you can see where a case was last checked. Approximate fixes are labeled, and it&rsquo;s easy to switch off.</p>
+</div>
+<div style="background: #0A0A0A; padding: 30px; display: flex; flex-direction: column; gap: 12px;">
+<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFD400" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2h10v4l-3 4v11a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1V10L7 6z"></path><path d="M7 6h10M12 13v2"></path></svg>
+<h3 style="margin: 0; font-size: 19px; font-weight: 800;">Flashlight for dark load-ins</h3>
+<p style="margin: 0; color: #B5B5B5; font-size: 15px; line-height: 1.55;">Turn on the phone&rsquo;s light right from the scanner. It remembers your choice, so the next 1&nbsp;a.m. load-out starts lit.</p>
+</div>
+<div style="background: #0A0A0A; padding: 30px; display: flex; flex-direction: column; gap: 12px;">
+<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFD400" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M7 9v6M10 9v6M13 9v6M16 9v6"></path></svg>
+<h3 style="margin: 0; font-size: 19px; font-weight: 800;">Works with real scanners</h3>
+<p style="margin: 0; color: #B5B5B5; font-size: 15px; line-height: 1.55;">Bluetooth ring scanners and Zebra or Honeywell handhelds in keyboard mode work on any open run. Pull the trigger and it&rsquo;s checked. No setup needed.</p>
+</div>
+<div style="background: #0A0A0A; padding: 30px; display: flex; flex-direction: column; gap: 12px;">
+<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFD400" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2-8z"></path></svg>
+<h3 style="margin: 0; font-size: 19px; font-weight: 800;">Lost &amp; found built in</h3>
+<p style="margin: 0; color: #B5B5B5; font-size: 15px; line-height: 1.55;">Optional public name cards: someone who finds your gear scans the label, sees whose it is, and can send you a note with their location. Serials stay private.</p>
+</div>
+</div>
+</section>
+
+<!-- LEND & BORROW -->
+<section id="share" style="background: #111111; border-top: 1px solid #222222; border-bottom: 1px solid #222222;">
+<div style="max-width: 1200px; margin: 0 auto; padding: 104px 24px; display: flex; flex-wrap: wrap; gap: 56px 64px; align-items: center;">
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 24px;">
+<p style="margin: 0; font-size: 13px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #FFD400;">New in v1.1 · Lend &amp; borrow</p>
+<h2 style="margin: 0; font-weight: 900; text-transform: uppercase; font-size: clamp(32px, 3.6vw, 46px); line-height: 1; letter-spacing: -0.02em;">Lend gear, know where it is.</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #C9C9C9;">Shared bills, fly dates, rentals. Gear changes hands every night. Strike servers can now talk to each other, so a loan stays tracked even when it&rsquo;s on someone else&rsquo;s truck.</p>
+<ol style="list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 22px;">
+<li style="display: flex; gap: 16px; align-items: flex-start;">
+<span style="flex: none; width: 34px; height: 34px; border-radius: 8px; background: #FFD400; color: #0A0A0A; display: grid; place-items: center; font-weight: 900;">1</span>
+<div><div style="font-weight: 800; font-size: 18px;">Send a loan link</div><p style="margin: 6px 0 0; color: #B5B5B5; font-size: 15px; line-height: 1.55;">Pick the gear, set a due date for a single show, a run or a rental, and choose per item whether the serial is shared. The link works once.</p></div></li>
+<li style="display: flex; gap: 16px; align-items: flex-start;">
+<span style="flex: none; width: 34px; height: 34px; border-radius: 8px; background: #FFD400; color: #0A0A0A; display: grid; place-items: center; font-weight: 900;">2</span>
+<div><div style="font-weight: 800; font-size: 18px;">They scan as usual</div><p style="margin: 6px 0 0; color: #B5B5B5; font-size: 15px; line-height: 1.55;">The other band&rsquo;s Strike keeps borrowed gear apart from their own, on their pack lists and runs, with your name and due date on every item.</p></div></li>
+<li style="display: flex; gap: 16px; align-items: flex-start;">
+<span style="flex: none; width: 34px; height: 34px; border-radius: 8px; background: #FFD400; color: #0A0A0A; display: grid; place-items: center; font-weight: 900;">3</span>
+<div><div style="font-weight: 800; font-size: 18px;">You see every scan</div><p style="margin: 6px 0 0; color: #B5B5B5; font-size: 15px; line-height: 1.55;">The time, their team, the stage, and a map pin. It comes straight back to you, even if they scanned with no signal.</p></div></li>
+<li style="display: flex; gap: 16px; align-items: flex-start;">
+<span style="flex: none; width: 34px; height: 34px; border-radius: 8px; background: #FFD400; color: #0A0A0A; display: grid; place-items: center; font-weight: 900;">4</span>
+<div><div style="font-weight: 800; font-size: 18px;">Hand it back</div><p style="margin: 6px 0 0; color: #B5B5B5; font-size: 15px; line-height: 1.55;">Their Return run tells you it&rsquo;s on the way, and you check it in. Overdue gear is flagged on both sides.</p></div></li>
+</ol>
+</div>
+<div style="flex: 1 1 420px; min-width: 0; display: flex; justify-content: center;">
+<div role="img" aria-label="Example loan in Strike: three items lent to another band, last scanned at a Brooklyn load-out, shown with a map pin" style="width: 100%; max-width: 460px; background: #0A0A0A; border: 1px solid #2A2A2A; border-radius: 20px; overflow: hidden; box-shadow: 0 40px 80px rgba(0,0,0,0.55);">
+<div style="padding: 20px 20px 16px;">
+<div style="display: flex; flex-wrap: wrap; gap: 6px;">
+<span style="font-size: 10.5px; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 7px; border-radius: 5px; color: #C79BFF; border: 1px solid #563C80;">Out</span>
+<span style="font-size: 10.5px; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 7px; border-radius: 5px; background: #FFD400; color: #0A0A0A;">Due Dec 29</span>
+<span style="font-size: 10.5px; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 7px; border-radius: 5px; border: 1px solid #2A2A2A; color: #E6E6E6;">Short run</span>
+</div>
+<div style="margin-top: 10px; font-weight: 900; font-size: 24px; text-transform: uppercase; line-height: 1.05;">Backline — Dec 18–22</div>
+<div style="margin-top: 6px; font-size: 13px; color: #9B9B9B;">Claimed by <b style="color: #FFFFFF;">Night Shift</b> on their own Strike server</div>
+</div>
+<svg aria-hidden="true" viewBox="0 0 460 190" style="display: block; width: 100%; height: auto; background: #E9E5DC;">
+<rect width="460" height="190" fill="#ECE8DF"></rect>
+<path d="M0 58 L460 40 M0 136 L460 150 M96 0 L128 190 M300 0 L276 190 M0 96 L460 104" stroke="#FFFFFF" stroke-width="10"></path>
+<path d="M0 22 L460 6 M190 0 L210 190 M380 0 L400 190" stroke="#FFFFFF" stroke-width="4"></path>
+<rect x="318" y="112" width="74" height="34" fill="#CFE3C4"></rect><rect x="16" y="150" width="66" height="34" fill="#BCD6EF"></rect>
+<circle cx="230" cy="92" r="30" fill="rgba(60,120,255,0.13)" stroke="rgba(60,120,255,0.5)"></circle>
+<path d="M230 94 c-10 -14 -14 -20 -14 -27 a14 14 0 0 1 28 0 c0 7 -4 13 -14 27z" fill="#E5483B" stroke="#A52A20"></path><circle cx="230" cy="67" r="5" fill="#FFFFFF"></circle>
+</svg>
+<div style="padding: 10px 16px; font-size: 12.5px; color: #9B9B9B; display: flex; justify-content: space-between; gap: 12px;"><span>Last scan · Load-out · Brooklyn · ±14 m</span><span style="color: #FFD400;">Open in Maps ↗</span></div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-top: 1px solid #222222;">
+<div style="flex: 1; min-width: 0;"><div style="font-weight: 700; font-size: 15px;">Ampeg SVT-CL bass head</div><div style="font-size: 12.5px; color: #9B9B9B; margin-top: 2px;">Scanned 12:02 AM · serial shared</div></div>
+<span style="font-size: 10.5px; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 7px; border-radius: 5px; white-space: nowrap; color: #C79BFF; border: 1px solid #563C80;">Out</span></div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-top: 1px solid #222222;">
+<div style="flex: 1; min-width: 0;"><div style="font-weight: 700; font-size: 15px;">Ludwig Classic Maple kit</div><div style="font-size: 12.5px; color: #9B9B9B; margin-top: 2px;">Scanned 12:08 AM · serial hidden</div></div>
+<span style="font-size: 10.5px; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 7px; border-radius: 5px; white-space: nowrap; color: #C79BFF; border: 1px solid #563C80;">Out</span></div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-top: 1px solid #222222;">
+<div style="flex: 1; min-width: 0;"><div style="font-weight: 700; font-size: 15px;">Supraphonic snare</div><div style="font-size: 12.5px; color: #9B9B9B; margin-top: 2px;">Handed back · check it in</div></div>
+<span style="font-size: 10.5px; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 7px; border-radius: 5px; white-space: nowrap; background: #FFD400; color: #0A0A0A;">Handed back</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- LABELS -->
+<section id="labels" style="max-width: 1200px; margin: 0 auto; padding: 72px 24px 104px; display: flex; flex-wrap: wrap; gap: 48px 64px; align-items: center;">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 22px;">
+<p style="margin: 0; font-size: 13px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #FFD400;">Labels</p>
+<h2 style="margin: 0; font-weight: 900; text-transform: uppercase; font-size: clamp(32px, 3.6vw, 46px); line-height: 1; letter-spacing: -0.02em;">Labels that fit your printer.</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #C9C9C9;">Pick a size or type your own. The layout adapts, and the preview is exactly what prints.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; font-size: 16px; line-height: 1.5;">
+<li style="display: flex; gap: 14px;"><span aria-hidden="true" style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 2px; background: #FFD400;"></span><span><b>Any size</b> in inches or millimetres, from 1&#160;×&#160;1 tags to 4&#160;×&#160;6 shipping labels.</span></li>
+<li style="display: flex; gap: 14px;"><span aria-hidden="true" style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 2px; background: #FFD400;"></span><span><b>Zebra and thermal:</b> a PDF with one label per page, or PNG at 203, 300 or 600&#160;dpi.</span></li>
+<li style="display: flex; gap: 14px;"><span aria-hidden="true" style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 2px; background: #FFD400;"></span><span><b>Inkjet and laser:</b> full Letter or A4 sheets with adjustable margins, gaps and cut lines.</span></li>
+<li style="display: flex; gap: 14px;"><span aria-hidden="true" style="flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 2px; background: #FFD400;"></span><span><b>Color or black-and-white</b>, with vector QR codes that stay sharp at any size.</span></li>
+</ul>
+</div>
+<div style="flex: 1 1 440px; min-width: 0; background: #141414; border: 1px solid #262626; border-radius: 20px; padding: 36px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: center;">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px;">
+<img src="images/label-jazzmaster.png" alt="A 3 by 1 inch color label for a Telecaster" style="width: 360px; max-width: 100%; border-radius: 4px; display: block;">
+<figcaption style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #9B9B9B;">3 × 1 in · color</figcaption>
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px;">
+<img src="images/label-bass-head.png" alt="A 2 by 1 inch color label for a bass head" style="width: 240px; max-width: 100%; border-radius: 4px; display: block;">
+<figcaption style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #9B9B9B;">2 × 1 in · color</figcaption>
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px;">
+<img src="images/label-snare.png" alt="A 1.5 inch square black-and-white label for a snare drum" style="width: 150px; max-width: 100%; border-radius: 4px; display: block;">
+<figcaption style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #9B9B9B;">1.5 in · B&amp;W</figcaption>
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px;">
+<img src="images/label-di.png" alt="A 2 by 1 inch black-and-white thermal label for a DI box" style="width: 240px; max-width: 100%; border-radius: 4px; display: block;">
+<figcaption style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #9B9B9B;">2 × 1 in · thermal</figcaption>
+</figure>
+</div>
+</section>
+
+<!-- SELF-HOST -->
+<section id="self-host" style="background: #111111; border-top: 1px solid #222222; border-bottom: 1px solid #222222;">
+<div style="max-width: 1200px; margin: 0 auto; padding: 104px 24px; display: flex; flex-wrap: wrap; gap: 48px 64px; align-items: flex-start;">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 22px;">
+<p style="margin: 0; font-size: 13px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #FFD400;">Self-host</p>
+<h2 style="margin: 0; font-weight: 900; text-transform: uppercase; font-size: clamp(32px, 3.6vw, 46px); line-height: 1; letter-spacing: -0.02em;">Your gear list lives on your server.</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #C9C9C9;">One Docker container and one SQLite file. Put it behind Cloudflare Tunnel, Caddy or Nginx, and the whole crew is scanning in about fifteen minutes.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px;">
+<span style="font-size: 13px; font-weight: 700; padding: 8px 12px; border-radius: 8px; border: 1px solid #333333; color: #E6E6E6;">Docker + Compose</span>
+<span style="font-size: 13px; font-weight: 700; padding: 8px 12px; border-radius: 8px; border: 1px solid #333333; color: #E6E6E6;">x86_64 or ARM64</span>
+<span style="font-size: 13px; font-weight: 700; padding: 8px 12px; border-radius: 8px; border: 1px solid #333333; color: #E6E6E6;">~150 MB RAM</span>
+<span style="font-size: 13px; font-weight: 700; padding: 8px 12px; border-radius: 8px; border: 1px solid #333333; color: #E6E6E6;">No external services</span>
+</div>
+<a href="https://github.com/kbuds/strike/blob/main/INSTALL.md" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 52px; padding: 0 22px; border-radius: 12px; background: #FFD400; color: #0A0A0A; text-decoration: none; font-weight: 900; font-size: 15px; letter-spacing: 0.05em; text-transform: uppercase;">Read INSTALL.md</a>
+</div>
+<div style="flex: 1 1 460px; min-width: 0; background: #0A0A0A; border: 1px solid #2A2A2A; border-radius: 16px; overflow: hidden;">
+<div style="display: flex; align-items: center; gap: 8px; padding: 14px 18px; border-bottom: 1px solid #222222;">
+<span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #3A3A3A;"></span>
+<span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #3A3A3A;"></span>
+<span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #3A3A3A;"></span>
+<span style="margin-left: 10px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #8A8A8A;">~/strike</span>
+</div>
+<pre style="margin: 0; padding: 24px; overflow-x: auto; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 15px; line-height: 1.85; color: #E6E6E6;"><code><span style="color: #8A8A8A;"># 1. configure</span>
+cp .env.example .env
+<span style="color: #8A8A8A;"># set PUBLIC_URL=https://strike.yourband.com</span>
+
+<span style="color: #8A8A8A;"># 2. run</span>
+docker compose up -d --build
+
+<span style="color: #8A8A8A;"># 3. lock it down after creating your team</span>
+<span style="color: #FFD400;">ALLOW_SIGNUP</span>=false</code></pre>
+</div>
+</div>
+</section>
+
+<!-- OPEN SOURCE CTA -->
+<section id="github" style="max-width: 1200px; margin: 0 auto; padding: 104px 24px;">
+<div style="background: #FFD400; color: #0A0A0A; border-radius: 24px; padding: clamp(36px, 6vw, 72px); display: flex; flex-wrap: wrap; gap: 32px 48px; align-items: flex-end; justify-content: space-between;">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 18px;">
+<h2 style="margin: 0; font-weight: 900; text-transform: uppercase; font-size: clamp(40px, 5.4vw, 72px); line-height: 0.94; letter-spacing: -0.03em;">Free. Open source. Yours.</h2>
+<p style="margin: 0; font-size: 19px; line-height: 1.55; max-width: 560px; color: #1F1F1F;">MIT licensed. Fork it, run it, change it to fit how your crew works. Issues and pull requests are welcome.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px;">
+<a href="https://github.com/kbuds/strike" style="display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 26px; border-radius: 12px; background: #0A0A0A; color: #FFFFFF; text-decoration: none; font-weight: 900; font-size: 16px; letter-spacing: 0.05em; text-transform: uppercase;">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"></path></svg>
+Star on GitHub</a>
+<a href="https://github.com/kbuds/strike/releases" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 26px; border-radius: 12px; border: 2px solid #0A0A0A; color: #0A0A0A; text-decoration: none; font-weight: 900; font-size: 16px; letter-spacing: 0.05em; text-transform: uppercase;">Download</a>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer style="border-top: 1px solid #262626;">
+<div style="max-width: 1200px; margin: 0 auto; padding: 36px 24px 48px; display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: center; justify-content: space-between;">
+<div style="display: flex; align-items: center; gap: 12px;">
+<span style="width: 30px; height: 30px; border-radius: 7px; background: #FFD400; display: grid; place-items: center;">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2.6" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M9 7V4h6v3M3 13h18"></path></svg>
+</span>
+<span style="font-weight: 900; letter-spacing: 0.08em;">STRIKE</span>
+<span style="color: #8A8A8A; font-size: 14px;">Every case. Every night.</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: 14px;">
+<a href="https://github.com/kbuds/strike" style="color: #C9C9C9; text-decoration: none; padding: 10px 0;">GitHub</a>
+<a href="https://github.com/kbuds/strike/blob/main/INSTALL.md" style="color: #C9C9C9; text-decoration: none; padding: 10px 0;">Install guide</a>
+<a href="https://github.com/kbuds/strike/issues" style="color: #C9C9C9; text-decoration: none; padding: 10px 0;">Report an issue</a>
+<span style="color: #8A8A8A; padding: 10px 0;">Released under the MIT License.</span>
+</div>
+</div>
+</footer>
+
+</div>
+</body>
+</html>
