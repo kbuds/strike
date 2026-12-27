@@ -85,6 +85,40 @@
     return lines.slice(0, maxLines).map((l, i, a) => (i === a.length - 1 ? ellipsize(r, l, size, maxW) : l));
   }
 
+  /** Greedy word wrap at one size. Returns null if a word or the line count won't fit. */
+  function wrapExact(r, words, size, maxW, maxLines) {
+    const lines = []; let cur = '';
+    for (const w of words) {
+      if (r.measure(w, size) > maxW) return null;
+      const next = cur ? cur + ' ' + w : w;
+      if (r.measure(next, size) <= maxW) { cur = next; continue; }
+      lines.push(cur); cur = w;
+      if (lines.length >= maxLines) return null;
+    }
+    if (cur) lines.push(cur);
+    return lines.length <= maxLines ? lines : null;
+  }
+  /**
+   * Shrink-to-fit text. Tries each pass in order ({ lines, from, to } sizes), stepping the size down,
+   * and returns the first layout where every word fits. Only at the very smallest size does it ellipsize.
+   * maxH (optional) caps lines × line height.
+   */
+  function fitText(r, str, passes, maxW, maxH = Infinity, lh = 1.12) {
+    const words = String(str).split(/\s+/).filter(Boolean);
+    if (!words.length) return { size: passes[0].from, lines: [] };
+    for (const p of passes) {
+      for (let size = p.from; size >= p.to - 1e-9; size *= 0.95) {
+        if (p.lines * size * lh > maxH && p.lines > 1) continue;
+        const lines = wrapExact(r, words, size, maxW, p.lines);
+        if (lines && lines.length * size * lh <= maxH + 1e-9) return { size, lines };
+      }
+    }
+    const last = passes[passes.length - 1];
+    let size = last.to, n = last.lines;
+    while (n > 1 && n * size * lh > maxH) n--;
+    return { size, lines: wrap(r, str, size, maxW, n) };
+  }
+
   // ---------- the label ----------
   /**
    * @param r     renderer: { rect, text, measure, stroke?, dpi? } in inches
@@ -119,10 +153,15 @@
         y += ts; r.text(ellipsize(r, team, ts, tw), x0, y, ts, '#666');
         y += h * 0.035;
       }
-      const ns = h * 0.12;
-      for (const line of wrap(r, name, ns, tw, h >= 1.5 ? 3 : 2)) { y += ns; r.text(line, x0, y, ns, '#000'); y += ns * 0.12; }
       const is = fit(r, tag, h * 0.21, tw);
-      r.text(tag, x0, h - fb - h * 0.07, is, '#000');
+      const idBase = h - fb - h * 0.07;
+      // the name gets whatever room is left between the team line and the tag ID
+      const room = idBase - is * 0.95 - h * 0.03 - y;
+      const base = h * 0.12;
+      const nf = fitText(r, name, [{ lines: 1, from: base, to: base * 0.7 }, { lines: 2, from: base, to: base * 0.5 },
+        { lines: 3, from: base * 0.75, to: Math.max(h * 0.04, 0.04) }], tw, room);
+      for (const line of nf.lines) { y += nf.size; r.text(line, x0, y, nf.size, '#000'); y += nf.size * 0.12; }
+      r.text(tag, x0, idBase, is, '#000');
     } else {
       // Square / tall: QR on top, name + tag ID, footer bar with team name
       const fb = s * 0.13;
@@ -133,10 +172,14 @@
       const is = fit(r, tag, s * 0.14, w - 2 * m);
       const idBase = h - fb - s * 0.05;
       r.text(tag, w / 2, idBase, is, '#000', 'center');
-      const ns = s * 0.085;
+      // name: one line if it fits at a readable size, otherwise two lines, shrinking as needed.
+      // Capped so the QR always keeps at least ~55% of the label.
+      const base = s * 0.085, tw = w - 2 * m;
+      const nf = fitText(r, name, [{ lines: 1, from: base, to: base * 0.72 }, { lines: 2, from: base * 0.9, to: base * 0.62 },
+        { lines: 3, from: base * 0.75, to: Math.max(s * 0.04, 0.04) }], tw, Math.max(base * 1.12, (h - fb - is) - m - s * 0.52));
       const nameBase = idBase - is * 0.95 - s * 0.02;
-      r.text(ellipsize(r, name, ns, w - 2 * m), w / 2, nameBase, ns, '#000', 'center');
-      const qrBottom = nameBase - ns - s * 0.04;
+      nf.lines.forEach((line, i) => r.text(line, w / 2, nameBase - (nf.lines.length - 1 - i) * nf.size * 1.1, nf.size, '#000', 'center'));
+      const qrBottom = nameBase - nf.size * (1 + (nf.lines.length - 1) * 1.1) - s * 0.04;
       const q = Math.max(0.2, Math.min(w - 2 * m, qrBottom - m));
       const qy = m + Math.max(0, (qrBottom - m - q) / 2); // center in the free space on tall labels
       drawQR(r, url, (w - q) / 2, qy, q, m);

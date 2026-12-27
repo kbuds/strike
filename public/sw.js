@@ -1,6 +1,6 @@
 // Strike service worker: caches the app shell so it opens with no signal.
 // API calls are never cached here; the app keeps its own offline copy of runs and a scan queue.
-const CACHE = 'strike-v3';
+const CACHE = 'strike-v4';
 const SHELL = ['/', '/app.js', '/styles.css', '/vendor/jsQR.js', '/vendor/qrcode.js', '/labels.js', '/vendor/jspdf.js', '/vendor/fflate.js', '/manifest.webmanifest',
   '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png'];
 

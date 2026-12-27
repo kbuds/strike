@@ -161,7 +161,9 @@ cd ~ && unzip -o strike.zip                # overwrites app files; your .env is 
 cd strike && sudo docker compose up -d --build
 ```
 
-Your data lives in a Docker volume and isn't affected by updates. If a phone keeps showing the old version, close the app fully and reopen it.
+Your data lives in a Docker volume and isn't affected by updates. Database changes (for example v1.1's borrowed gear and loans tables) are applied automatically on start. Back up first (section 9) anyway.
+
+Lending between servers needs outbound HTTPS from your server to the other team's Strike. Nothing extra needs opening inbound beyond your normal HTTPS address. If a phone keeps showing the old version, close the app fully and reopen it.
 
 ## 9. Backup and restore
 
@@ -197,6 +199,10 @@ sudo docker compose up -d
 | `permission denied ... docker.sock` | Prefix Docker commands with `sudo`, or add yourself to the docker group: `sudo usermod -aG docker $USER`, then log out and back in. |
 | Site shows **502 / Bad gateway** | Strike isn't running or the proxy points at the wrong port. Check `sudo docker ps` and `curl -s localhost:3000/api/config`. |
 | Can't stay signed in / signed out right away | You're on plain `http://` with `COOKIE_SECURE=true`. Use HTTPS, or set it to `false` only for local testing. |
+| Scans have no map pin | Location needs HTTPS and permission on that phone. Open *Team → This phone* on it for the status and the exact steps for iPhone or Android. Admins: check *Team → Scan locations* is on. |
+| Map pin is kilometres off | The phone has *Precise Location* off (iPhone) or gave Strike *Approximate* location (Android). Strike marks these pins as **approximate**. |
+| Borrowed gear says “Couldn’t reach …” | The owner's Strike server is down or unreachable. Reports wait in a queue and retry by themselves. *Sync now* on the loan retries right away. |
+| Old labels show as “Not your gear” after moving domains | Add the old address to `OWN_HOSTS` in `.env` (see `.env.example`) and restart. |
 | Camera doesn't open | The page must be HTTPS, and camera permission must be allowed. On iPhone: *Settings → Safari → Camera*. |
 | QR codes open the wrong address | `PUBLIC_URL` in `.env` is wrong. Fix it, run `sudo docker compose up -d`, and reprint the labels. |
 | Labels print the wrong size | Print at **100% / Actual size**, not "Fit to page". On Zebra, set the driver's label size to match. |
