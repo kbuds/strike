@@ -4,6 +4,8 @@
 
 It's a Progressive Web App (PWA): open it in any phone browser and add it to the home screen. There's nothing to install from an app store, and it keeps working at venues with no signal.
 
+Source: **https://github.com/kbuds/strike** · License: **MIT**
+
 > **Deploying it?** See **[INSTALL.md](INSTALL.md)**. Logos and brand colors are in **[brand/](brand/README.md)**.
 
 ---
@@ -43,6 +45,8 @@ Only the name is required, and blank columns are fine (`Snare,,, Ludwig, Supraph
 - **From a spreadsheet:** include the header row (e.g. `Name  Make  Model  Serial  Category`) and the columns can be in any order. Tabs work.
 - **Quantities:** `Mic stand x6` creates *Mic stand #1* through *#6*, each with its own tag.
 
+**Renaming the band or team:** admins can change the name any time under *Team → Band / team name*. Labels are drawn from the current name, so every label downloaded afterwards shows the new one. Strike then offers to take you straight to a reprint of all labels. Tag IDs and QR codes never change, so labels already on your gear keep scanning either way.
+
 ## Roles
 
 | | Admin | User |
@@ -54,6 +58,7 @@ Only the name is required, and blank columns are fine (`Snare,,, Ludwig, Supraph
 | Create / edit pack lists, start / delete runs | ✓ | |
 | Undo a scan, reopen a completed run | ✓ | |
 | Add / remove members, change roles, reset passwords | ✓ | |
+| Rename the band / team | ✓ | |
 
 The person who creates a team becomes its first admin, and a team always keeps at least one admin. Undone scans stay in the run history, crossed out.
 
@@ -89,6 +94,7 @@ Each QR code encodes `PUBLIC_URL/t/<TAG>`. The in-app scanner reads only the tag
 strike/
 ├── INSTALL.md            deployment guide
 ├── README.md             this file
+├── LICENSE               MIT
 ├── .env.example          configuration template → copy to .env
 ├── docker-compose.yml
 ├── Dockerfile
@@ -104,3 +110,9 @@ strike/
     ├── manifest.webmanifest
     └── icons/
 ```
+
+## License
+
+Strike is released under the [MIT License](LICENSE). Copyright (c) 2026 kbuds.
+
+Contributions are welcome: open an issue or a pull request at https://github.com/kbuds/strike.

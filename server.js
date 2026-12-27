@@ -184,6 +184,15 @@ app.post('/api/me/password', auth, wrap((req) => {
   return { ok: true };
 }));
 
+// ----- team settings (admin) -----
+app.patch('/api/team', auth, admin, wrap((req) => {
+  const name = str(req.body.name, 80);
+  if (!name) throw bad('Team name is required');
+  db.prepare('UPDATE teams SET name = ? WHERE id = ?').run(name, req.user.team_id);
+  const { n } = one('SELECT COUNT(*) AS n FROM items WHERE team_id = ?', req.user.team_id);
+  return { teamName: name, itemCount: n };
+}));
+
 // ----- team members (admin) -----
 app.get('/api/members', auth, wrap((req) =>
   all('SELECT id, name, email, role, created_at FROM users WHERE team_id = ? ORDER BY role, name', req.user.team_id)));

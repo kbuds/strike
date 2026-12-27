@@ -499,7 +499,7 @@ function paintLabels(root = app) {
   }
 }
 new MutationObserver(() => paintLabels()).observe(app, { childList: true, subtree: true });
-const bigTagWidth = () => Math.min(360, app.clientWidth - 48);
+const bigTagWidth = () => Math.min(360, app.clientWidth - 80);
 const labelSummary = (href = '#/labels') => { const o = labelOpts(); return `<p class="small muted no-print">Label: <b style="color:var(--white)">${fmtSize(o)}</b> · ${o.color ? 'Color' : 'B&amp;W'} · <a href="${href}">Change size or download</a></p>`; };
 const loadScript = (src) => new Promise((res, rej) => { if ($(`script[src="${src}"]`)) return res(); const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('Could not load ' + src)); document.head.appendChild(s); });
 function download(blob, filename) {
@@ -847,7 +847,14 @@ route('/team', async () => {
   const members = await api('GET', '/api/members');
   app.innerHTML = `<div class="row spread"><div><h1>Team</h1><p class="sub">${esc(state.teamName)} · ${members.length} member${members.length === 1 ? '' : 's'}</p></div>
     ${isAdmin() ? '<button class="btn primary" id="add">+ Add member</button>' : ''}</div>
-    <div class="card small muted"><b style="color:var(--white)">Admins</b> manage gear, pack lists, runs and the team, and can undo scans or reopen runs.
+    ${isAdmin() ? `<h2 style="margin-top:8px">Band / team name</h2>
+    <form class="card" id="teamForm">
+      <label class="f" style="margin-bottom:10px"><span>Name</span><input type="text" name="name" maxlength="80" required value="${esc(state.teamName)}"></label>
+      <p class="small muted" style="margin:0 0 12px">Shown in the app header and printed on every asset label.</p>
+      <div class="err"></div>
+      <button class="btn primary" type="submit">Save name</button>
+    </form>` : ''}
+    <div class="card small muted" style="margin-top:10px"><b style="color:var(--white)">Admins</b> manage gear, pack lists, runs and the team, and can undo scans or reopen runs.
       <b style="color:var(--white)">Users</b> scan gear and check items manually (with a note) and can complete runs.</div>
     <h2>Members</h2>
     <div class="list">${members.map((m) => `<div class="li"><div class="grow"><div class="name">${esc(m.name)}${m.id === state.me.id ? ' <span class="muted small">(you)</span>' : ''}</div>
@@ -868,6 +875,17 @@ route('/team', async () => {
     <div class="row"><button type="button" class="btn ghost grow" data-close>Cancel</button><button class="btn primary grow" type="submit">Add</button></div></form>`,
   (m, close) => bindForm($('#f', m), async (d) => { await api('POST', '/api/members', d); close(); render(); })));
 
+  const teamForm = $('#teamForm');
+  if (teamForm) bindForm(teamForm, async (d) => {
+    const name = d.name.trim(), old = state.teamName;
+    if (name === old) return toast('That is already the team name');
+    const r = await api('PATCH', '/api/team', { name });
+    state.teamName = r.teamName;
+    store.set('rc_me', { user: state.me, teamName: r.teamName });
+    $('#teamName').innerHTML = `<b>${esc(state.teamName)}</b>${esc(state.me.name)} · ${isAdmin() ? 'Admin' : 'User'}`;
+    reprintPrompt(old, r.teamName, r.itemCount);
+  });
+
   $$('[data-role]').forEach((s) => s.addEventListener('change', async () => {
     try { await api('PATCH', `/api/members/${s.dataset.role}`, { role: s.value }); toast('Role updated', 'ok'); } catch (e) { toast(e.message, 'error'); render(); }
   }));
@@ -886,6 +904,24 @@ route('/team', async () => {
   (m, close) => bindForm($('#f', m), async (d) => { await api('POST', '/api/me/password', d); close(); toast('Password changed', 'ok'); }));
   $('#logout').onclick = async () => { await api('POST', '/api/logout', {}).catch(() => {}); state.me = null; store.del('rc_me'); go('#/login'); };
 });
+
+/** After a rename: new downloads already use the new name; offer to reprint the stickers already on the gear. */
+function reprintPrompt(oldName, newName, count) {
+  render(); // refresh the page behind the prompt with the new name
+  if (!count) { toast(`Renamed to ${newName}`, 'ok'); return; }
+  const stage = `<div class="preview-stage" style="margin:4px 0 14px">${assetTag({ name: 'Sample item', tag_id: 'XXXXXX' }, Math.min(300, window.innerWidth - 90))}</div>`;
+  modal(`<h3>Team renamed</h3>
+    <p class="muted" style="margin-top:0">Every label you download from now on says <b style="color:var(--white)">${esc(newName)}</b>.
+    The ${count} label${count === 1 ? '' : 's'} already stuck on your gear still say “${esc(oldName)}”.</p>
+    ${stage}
+    <p class="small muted">Tag IDs and QR codes don't change, so old labels keep scanning fine. Reprinting is only needed to update the name.</p>
+    <div class="row" style="margin-top:14px"><button class="btn ghost grow" data-close id="later">Not now</button>
+      <button class="btn primary grow" id="reprint">Reprint all ${count} label${count === 1 ? '' : 's'}</button></div>`,
+  (m, close) => {
+    paintLabels(m); // the prompt lives outside the page, so draw its sample label here
+    $('#reprint', m).onclick = () => { close(); go('#/labels'); };
+  });
+}
 
 // ---------------- icons ----------------
 function icon(name) {

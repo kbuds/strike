@@ -1,6 +1,6 @@
 {
   "name": "strike",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Tour gear pack lists with QR/NFC verification",
   "main": "server.js",
   "scripts": {
@@ -16,5 +16,11 @@
   "engines": {
     "node": ">=22.5"
   },
-  "private": true
+  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kbuds/strike.git"
+  },
+  "homepage": "https://github.com/kbuds/strike"
 }
